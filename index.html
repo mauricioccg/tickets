@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es" data-mantine-color-scheme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tickets de Asistencia Técnica Informática</title>
+    <!-- Mantine Custom CSS Design System -->
+    <link rel="stylesheet" href="css/mantine.css">
+    <!-- Google Fonts Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="mantine-AppShell">
+        <!-- App Header / Navbar -->
+        <header class="mantine-Header">
+            <div class="mantine-Brand">
+                <div class="mantine-BrandIcon">🛠️</div>
+                <div>
+                    <span style="font-weight: 700; font-size: 16px;">Soporte TI</span>
+                    <span style="font-size: 12px; display: block; color: var(--mantine-color-dimmed); font-weight: 400;">Mantine UI System</span>
+                </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <!-- Dark / Light Theme Toggle -->
+                <button id="themeToggleBtn" class="mantine-Button mantine-Button--outline mantine-Button--sm" title="Cambiar tema">
+                    🌙 Tema Oscuro
+                </button>
+
+                <!-- Dynamic User Badge & Actions -->
+                <div id="userHeaderSection" style="display: flex; align-items: center; gap: 12px;">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="mantine-Container">
+
+            <!-- VISTA 1: LANDING & LOGIN / REGISTRO CLIENTE -->
+            <section id="viewAuth" class="view-section" style="max-width: 480px; margin: 40px auto 0;">
+                <div class="mantine-Card" style="box-shadow: var(--mantine-shadow-md);">
+                    <div style="text-align: center; margin-bottom: 24px;">
+                        <div style="font-size: 40px; margin-bottom: 8px;">💻</div>
+                        <h2 class="mantine-Title">Asistencia Técnica Informática</h2>
+                        <p class="mantine-Text mantine-Text--dimmed">Gestión de tickets de soporte para dependencias municipales</p>
+                    </div>
+
+                    <!-- Auth Tabs (Ingresar / Registrarse) -->
+                    <div class="mantine-Tabs-list" style="justify-content: center;">
+                        <button class="mantine-Tabs-tab active" id="tabAuthLoginBtn" onclick="switchAuthTab('login')">Ingresar al Sistema</button>
+                        <button class="mantine-Tabs-tab" id="tabAuthRegisterBtn" onclick="switchAuthTab('register')">Registrar Cliente</button>
+                    </div>
+
+                    <!-- Formulario Iniciar Sesión -->
+                    <form id="formLogin" onsubmit="handleLoginSubmit(event)">
+                        <div class="mantine-InputWrapper">
+                            <label class="mantine-InputLabel" for="loginEmail">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="loginEmail" class="mantine-TextInput" placeholder="ejemplo@tickets.gob.ar" required>
+                        </div>
+                        <div class="mantine-InputWrapper">
+                            <label class="mantine-InputLabel" for="loginPassword">Contraseña <span class="required">*</span></label>
+                            <input type="password" id="loginPassword" class="mantine-TextInput" placeholder="••••••••" required>
+                        </div>
+
+                        <div style="margin-top: 24px;">
+                            <button type="submit" class="mantine-Button mantine-Button--filled" style="width: 100%;">
+                                Iniciar Sesión 🚀
+                            </button>
+                        </div>
+
+                        <div style="margin-top: 20px; padding: 12px; background: var(--mantine-color-blue-0); border-radius: var(--mantine-radius-md); font-size: 12px;">
+                            <strong>💡 Cuentas Demo disponibles:</strong><br>
+                            - <strong>Cliente:</strong> maria@tickets.gob.ar / usuario123<br>
+                            - <strong>Técnico:</strong> tecnico@tickets.gob.ar / tecnico123<br>
+                            - <strong>Admin:</strong> admin@tickets.gob.ar / admin123
+                        </div>
+                    </form>
+
+                    <!-- Formulario Registro Cliente -->
+                    <form id="formRegister" style="display: none;" onsubmit="handleRegisterSubmit(event)">
+                        <div class="mantine-InputWrapper">
+                            <label class="mantine-InputLabel" for="regNombre">Nombre y Apellido <span class="required">*</span></label>
+                            <input type="text" id="regNombre" class="mantine-TextInput" placeholder="María González" required>
+                        </div>
+                        <div class="mantine-InputWrapper">
+                            <label class="mantine-InputLabel" for="regCuit">CUIT / CUIL <span class="required">*</span></label>
+                            <input type="text" id="regCuit" class="mantine-TextInput" placeholder="20-12345678-9" required>
+                            <div class="mantine-InputDescription">Identificación oficial para el alta de usuario</div>
+                        </div>
+                        <div class="mantine-InputWrapper">
+                            <label class="mantine-InputLabel" for="regEmail">Correo Electrónico <span class="required">*</span></label>
+                            <input type="email" id="regEmail" class="mantine-TextInput" placeholder="usuario@correo.com" required>
+                            <div class="mantine-InputDescription">Se enviará un código de verificación a este correo</div>
+                        </div>
+                        <div class="mantine-InputWrapper">
+                            <label class="mantine-InputLabel" for="regPassword">Contraseña <span class="required">*</span></label>
+                            <input type="password" id="regPassword" class="mantine-TextInput" placeholder="Crea una contraseña segura" minlength="6" required>
+                        </div>
+
+                        <div style="margin-top: 24px;">
+                            <button type="submit" class="mantine-Button mantine-Button--filled" style="width: 100%;">
+                                Registrarme y Validar Correo 📩
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VISTA 2: DASHBOARD CLIENTE -->
+            <section id="viewClientDashboard" class="view-section" style="display: none;">
+                <!-- Stats Grid -->
+                <div class="mantine-StatsGrid">
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: var(--mantine-color-blue-0); color: var(--mantine-color-blue-6);">📁</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statClientTotal">0</div>
+                            <div class="mantine-StatLabel">Total de Tickets</div>
+                        </div>
+                    </div>
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: #fff9db; color: #f59f00;">⏳</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statClientPendientes">0</div>
+                            <div class="mantine-StatLabel">Pendientes de Asignación</div>
+                        </div>
+                    </div>
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: #e7f5ff; color: #1971c2;">⚙️</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statClientProceso">0</div>
+                            <div class="mantine-StatLabel">En Resolución</div>
+                        </div>
+                    </div>
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: #ebfbee; color: #2b8a3e;">✅</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statClientResueltos">0</div>
+                            <div class="mantine-StatLabel">Tickets Resueltos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Bar & Tabs -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h1 class="mantine-Title">Mis Solicitudes de Asistencia</h1>
+                        <p class="mantine-Text mantine-Text--dimmed">Seguimiento en tiempo real de tus tickets reportados</p>
+                    </div>
+                    <button class="mantine-Button mantine-Button--filled" onclick="openNewTicketModal()">
+                        ➕ Crear Nuevo Ticket
+                    </button>
+                </div>
+
+                <!-- Tabs de Filtro -->
+                <div class="mantine-Tabs-list">
+                    <button class="mantine-Tabs-tab active" onclick="filterClientTickets('todos', this)">Todos</button>
+                    <button class="mantine-Tabs-tab" onclick="filterClientTickets('pendiente', this)">Pendientes ⏳</button>
+                    <button class="mantine-Tabs-tab" onclick="filterClientTickets('en_resolucion', this)">En Resolución ⚙️</button>
+                    <button class="mantine-Tabs-tab" onclick="filterClientTickets('resuelto', this)">Resueltos ✅</button>
+                </div>
+
+                <!-- Lista de Tickets Cliente -->
+                <div id="clientTicketsContainer" style="display: grid; gap: 16px;">
+                    <!-- Renderizado dinámico de tarjetas de ticket -->
+                </div>
+            </section>
+
+            <!-- VISTA 3: PANEL DE TÉCNICOS Y ADMINISTRACIÓN -->
+            <section id="viewTechDashboard" class="view-section" style="display: none;">
+                <!-- Stats Grid Técnico -->
+                <div class="mantine-StatsGrid">
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: #fff9db; color: #f59f00;">📋</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statTechCola">0</div>
+                            <div class="mantine-StatLabel">Cola General (Sin Asignar)</div>
+                        </div>
+                    </div>
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: #e7f5ff; color: #1971c2;">🛠️</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statTechMisTickets">0</div>
+                            <div class="mantine-StatLabel">En Resolución por Mí</div>
+                        </div>
+                    </div>
+                    <div class="mantine-StatCard">
+                        <div class="mantine-StatIcon" style="background: #ebfbee; color: #2b8a3e;">🎉</div>
+                        <div>
+                            <div class="mantine-StatValue" id="statTechResueltos">0</div>
+                            <div class="mantine-StatLabel">Resueltos Globales</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h1 class="mantine-Title">Panel de Operaciones Técnicas</h1>
+                        <p class="mantine-Text mantine-Text--dimmed">Toma de tickets, autoasignación inmutable e informes de solución</p>
+                    </div>
+
+                    <div id="adminActionsHeader" style="display: none;">
+                        <button class="mantine-Button mantine-Button--light" onclick="openCreateTechModal()">
+                            👤 Alta de Nuevo Técnico (Admin)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs de Navegación Técnico -->
+                <div class="mantine-Tabs-list">
+                    <button class="mantine-Tabs-tab active" onclick="switchTechTab('cola', this)">Cola General (Pendientes)</button>
+                    <button class="mantine-Tabs-tab" onclick="switchTechTab('mis_tickets', this)">Mis Tickets Tomados</button>
+                    <button class="mantine-Tabs-tab" onclick="switchTechTab('historial', this)">Historial Resueltos</button>
+                    <button id="tabAdminTechs" class="mantine-Tabs-tab" style="display: none;" onclick="switchTechTab('gestion_techs', this)">Técnicos Registrados (Admin)</button>
+                </div>
+
+                <!-- TAB COLA GENERAL -->
+                <div id="techTabCola" class="tech-tab-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; background: var(--mantine-color-white); padding: 14px 18px; border-radius: var(--mantine-radius-md); border: 1px solid var(--mantine-color-border);">
+                        <span class="mantine-Text mantine-Text--bold">Acciones Masivas:</span>
+                        <button id="btnBatchTake" class="mantine-Button mantine-Button--filled mantine-Button--sm" onclick="handleBatchTakeTickets()" disabled>
+                            ⚡ Tomar Tickets Seleccionados (0)
+                        </button>
+                    </div>
+                    <div id="techColaContainer" style="display: grid; gap: 16px;"></div>
+                </div>
+
+                <!-- TAB MIS TICKETS -->
+                <div id="techTabMisTickets" class="tech-tab-content" style="display: none;">
+                    <div id="techMisTicketsContainer" style="display: grid; gap: 16px;"></div>
+                </div>
+
+                <!-- TAB HISTORIAL -->
+                <div id="techTabHistorial" class="tech-tab-content" style="display: none;">
+                    <div id="techHistorialContainer" style="display: grid; gap: 16px;"></div>
+                </div>
+
+                <!-- TAB GESTIÓN TÉCNICOS (ADMIN) -->
+                <div id="techTabGestionTechs" class="tech-tab-content" style="display: none;">
+                    <div class="mantine-TableWrapper">
+                        <table class="mantine-Table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre del Técnico</th>
+                                    <th>CUIT / CUIL</th>
+                                    <th>Correo Electrónico</th>
+                                    <th>Especialidad</th>
+                                    <th>Fecha de Alta</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableTechniciansBody">
+                                <!-- Filas de técnicos -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MODAL 1: NUEVO TICKET (CLIENTE) -->
+    <div id="modalNewTicket" class="mantine-Modal-overlay">
+        <div class="mantine-Modal-content">
+            <div class="mantine-Modal-header">
+                <h3 class="mantine-Title">Generar Nuevo Ticket de Soporte</h3>
+                <button class="mantine-Modal-close" onclick="closeModal('modalNewTicket')">✕</button>
+            </div>
+            <form id="formNewTicket" onsubmit="handleCreateTicketSubmit(event)">
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel">Nombre del Solicitante</label>
+                    <input type="text" id="ticketSolicitante" class="mantine-TextInput" readonly disabled>
+                </div>
+
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="ticketDependencia">Dependencia donde Trabaja <span class="required">*</span></label>
+                    <select id="ticketDependencia" class="mantine-Select" required>
+                        <option value="">-- Seleccionar Dependencia Oficial --</option>
+                        <!-- Cargado dinámicamente desde dependencias.js -->
+                    </select>
+                </div>
+
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="ticketTipo">Tipo de Incidente <span class="required">*</span></label>
+                    <select id="ticketTipo" class="mantine-Select" required>
+                        <option value="">-- Seleccionar Categoría de Incidente --</option>
+                        <!-- Cargado dinámicamente -->
+                    </select>
+                </div>
+
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="ticketDetalles">Detalles del Incidente <span class="required">*</span></label>
+                    <textarea id="ticketDetalles" class="mantine-Textarea" placeholder="Describa el problema detalladamente..." required></textarea>
+                </div>
+
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel">Fecha y Hora de Generación (Automática / Inalterable)</label>
+                    <input type="text" id="ticketFechaGeneracion" class="mantine-TextInput" readonly disabled style="font-weight: 600; color: var(--mantine-color-blue-6);">
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+                    <button type="button" class="mantine-Button mantine-Button--outline" onclick="closeModal('modalNewTicket')">Cancelar</button>
+                    <button type="submit" class="mantine-Button mantine-Button--filled">Generar Ticket 📩</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: INFORME DE SOLUCIÓN (TÉCNICO) -->
+    <div id="modalSolveTicket" class="mantine-Modal-overlay">
+        <div class="mantine-Modal-content">
+            <div class="mantine-Modal-header">
+                <h3 class="mantine-Title">Cierre y Resolución de Ticket</h3>
+                <button class="mantine-Modal-close" onclick="closeModal('modalSolveTicket')">✕</button>
+            </div>
+            <form id="formSolveTicket" onsubmit="handleSolveTicketSubmit(event)">
+                <input type="hidden" id="solveTicketId">
+
+                <div style="background: var(--mantine-color-blue-0); padding: 12px; border-radius: var(--mantine-radius-md); margin-bottom: 16px;">
+                    <div style="font-weight: 700; font-size: 14px;" id="solveTicketHeader">Ticket #...</div>
+                    <div style="font-size: 13px; color: var(--mantine-color-text);" id="solveTicketDetails">...</div>
+                </div>
+
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="solveInforme">Informe de Solución Aplicada <span class="required">*</span></label>
+                    <textarea id="solveInforme" class="mantine-Textarea" placeholder="Escriba un resumen detallado de la solución técnica implementada..." required minlength="10"></textarea>
+                    <div class="mantine-InputDescription">Este informe será visible por el cliente solicitante.</div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+                    <button type="button" class="mantine-Button mantine-Button--outline" onclick="closeModal('modalSolveTicket')">Cancelar</button>
+                    <button type="submit" class="mantine-Button mantine-Button--teal">Finalizar y Cerrar Ticket ✅</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: VERIFICACIÓN CÓDIGO EMAIL -->
+    <div id="modalVerifyEmail" class="mantine-Modal-overlay">
+        <div class="mantine-Modal-content" style="text-align: center;">
+            <div style="font-size: 44px; margin-bottom: 12px;">✉️</div>
+            <h3 class="mantine-Title">Validación de Correo Electrónico</h3>
+            <p class="mantine-Text mantine-Text--dimmed" id="verifyEmailText">Hemos enviado un código de confirmación a su casilla.</p>
+
+            <form id="formVerifyEmail" onsubmit="handleVerifyEmailSubmit(event)" style="margin-top: 20px;">
+                <div class="mantine-InputWrapper" style="max-width: 240px; margin: 0 auto 16px;">
+                    <input type="text" id="verifyCodeInput" class="mantine-TextInput" placeholder="Ej: 123456" style="text-align: center; font-size: 20px; letter-spacing: 4px; font-weight: 700;" maxlength="6" required>
+                </div>
+
+                <button type="submit" class="mantine-Button mantine-Button--filled" style="width: 100%;">
+                    Verificar mi Cuenta y Entrar 🔑
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: ALTA DE NUEVO TÉCNICO (ADMIN) -->
+    <div id="modalCreateTech" class="mantine-Modal-overlay">
+        <div class="mantine-Modal-content">
+            <div class="mantine-Modal-header">
+                <h3 class="mantine-Title">Alta de Nuevo Técnico de Soporte</h3>
+                <button class="mantine-Modal-close" onclick="closeModal('modalCreateTech')">✕</button>
+            </div>
+            <form id="formCreateTech" onsubmit="handleCreateTechSubmit(event)">
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="techNombre">Nombre y Apellido <span class="required">*</span></label>
+                    <input type="text" id="techNombre" class="mantine-TextInput" placeholder="Ing. Carlos Pérez" required>
+                </div>
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="techCuit">CUIT / CUIL <span class="required">*</span></label>
+                    <input type="text" id="techCuit" class="mantine-TextInput" placeholder="20-98765432-1" required>
+                </div>
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="techEmail">Correo Electrónico <span class="required">*</span></label>
+                    <input type="email" id="techEmail" class="mantine-TextInput" placeholder="carlos@tickets.gob.ar" required>
+                </div>
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="techEspecialidad">Especialidad / Área</label>
+                    <input type="text" id="techEspecialidad" class="mantine-TextInput" placeholder="Sistemas / Redes / Telecomunicaciones">
+                </div>
+                <div class="mantine-InputWrapper">
+                    <label class="mantine-InputLabel" for="techPassword">Contraseña Inicial <span class="required">*</span></label>
+                    <input type="password" id="techPassword" class="mantine-TextInput" placeholder="••••••••" required minlength="6">
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px;">
+                    <button type="button" class="mantine-Button mantine-Button--outline" onclick="closeModal('modalCreateTech')">Cancelar</button>
+                    <button type="submit" class="mantine-Button mantine-Button--filled">Registrar Técnico 👤</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mantine Toast Notifications Container -->
+    <div id="notificationContainer" class="mantine-Notification-container"></div>
+
+    <!-- JavaScript Application Modules -->
+    <script src="js/dependencias.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

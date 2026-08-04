@@ -1,0 +1,587 @@
+/* Mantine UI Design System CSS - Custom Stylesheet for Tickets App */
+
+:root {
+  /* Mantine Font Family */
+  --mantine-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --mantine-font-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Mantine Light Palette */
+  --mantine-color-scheme: light;
+  --mantine-color-white: #ffffff;
+  --mantine-color-black: #000000;
+  
+  --mantine-color-body: #f8f9fa;
+  --mantine-color-text: #212529;
+  --mantine-color-dimmed: #868e96;
+  --mantine-color-border: #dee2e6;
+
+  /* Mantine Primary Colors (Blue #228be6) */
+  --mantine-color-blue-0: #e7f5ff;
+  --mantine-color-blue-1: #d0ebff;
+  --mantine-color-blue-2: #a5d8ff;
+  --mantine-color-blue-3: #74c0fc;
+  --mantine-color-blue-4: #4dabf7;
+  --mantine-color-blue-5: #339af0;
+  --mantine-color-blue-6: #228be6;
+  --mantine-color-blue-7: #1c7ed6;
+  --mantine-color-blue-8: #1971c2;
+  --mantine-color-blue-9: #1864ab;
+
+  /* Mantine Status Colors */
+  /* Pendiente - Yellow/Amber */
+  --mantine-color-amber-0: #fff9db;
+  --mantine-color-amber-6: #f59f00;
+  --mantine-color-amber-8: #f59f00;
+
+  /* En resolución - Blue */
+  --mantine-color-teal-0: #e6fcf5;
+  --mantine-color-teal-6: #12b886;
+
+  /* Resuelto - Green */
+  --mantine-color-green-0: #ebfbee;
+  --mantine-color-green-6: #40c057;
+
+  /* Danger / Red */
+  --mantine-color-red-0: #fff5f5;
+  --mantine-color-red-6: #fa5252;
+  --mantine-color-red-7: #e03131;
+
+  /* Mantine Shadows */
+  --mantine-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.1);
+  --mantine-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.05) 0px 10px 15px -5px, rgba(0, 0, 0, 0.04) 0px 7px 7px -5px;
+  --mantine-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --mantine-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Mantine Radii */
+  --mantine-radius-xs: 0.125rem;
+  --mantine-radius-sm: 0.25rem;
+  --mantine-radius-md: 0.5rem;
+  --mantine-radius-lg: 0.75rem;
+  --mantine-radius-xl: 2rem;
+}
+
+[data-mantine-color-scheme="dark"] {
+  --mantine-color-scheme: dark;
+  --mantine-color-body: #101113;
+  --mantine-color-text: #c1c2c5;
+  --mantine-color-dimmed: #909296;
+  --mantine-color-border: #373a40;
+  
+  --mantine-color-white: #1a1b1e;
+  --mantine-color-black: #ffffff;
+
+  --mantine-color-blue-0: #102030;
+  --mantine-color-blue-1: #142c44;
+  --mantine-color-blue-6: #339af0;
+  --mantine-color-blue-7: #228be6;
+
+  --mantine-shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --mantine-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --mantine-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Reset & Global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--mantine-font-family);
+  background-color: var(--mantine-color-body);
+  color: var(--mantine-color-text);
+  line-height: 1.55;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--mantine-color-blue-6);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Layout App Shell */
+.mantine-AppShell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.mantine-Header {
+  height: 64px;
+  border-bottom: 1px solid var(--mantine-color-border);
+  background-color: var(--mantine-color-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+.mantine-Brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--mantine-color-text);
+}
+
+.mantine-BrandIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--mantine-radius-md);
+  background: linear-gradient(135deg, var(--mantine-color-blue-6), #15aabf);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(34, 139, 230, 0.4);
+}
+
+.mantine-Container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  flex: 1;
+}
+
+/* Typography Helpers */
+.mantine-Title {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--mantine-color-text);
+}
+h1.mantine-Title { font-size: 26px; margin-bottom: 8px; }
+h2.mantine-Title { font-size: 22px; margin-bottom: 8px; }
+h3.mantine-Title { font-size: 18px; margin-bottom: 6px; }
+
+.mantine-Text {
+  color: var(--mantine-color-text);
+  font-size: 14px;
+}
+.mantine-Text--dimmed {
+  color: var(--mantine-color-dimmed);
+}
+.mantine-Text--small {
+  font-size: 12px;
+}
+.mantine-Text--bold {
+  font-weight: 600;
+}
+
+/* Mantine Card */
+.mantine-Card {
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 20px;
+  box-shadow: var(--mantine-shadow-xs);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mantine-Card--hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--mantine-shadow-md);
+}
+.mantine-Card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--mantine-color-border);
+}
+
+/* Mantine Button */
+.mantine-Button {
+  font-family: var(--mantine-font-family);
+  font-weight: 600;
+  font-size: 14px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  user-select: none;
+}
+.mantine-Button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mantine-Button--filled {
+  background-color: var(--mantine-color-blue-6);
+  color: white;
+}
+.mantine-Button--filled:hover:not(:disabled) {
+  background-color: var(--mantine-color-blue-7);
+}
+
+.mantine-Button--light {
+  background-color: var(--mantine-color-blue-0);
+  color: var(--mantine-color-blue-6);
+}
+.mantine-Button--light:hover:not(:disabled) {
+  background-color: var(--mantine-color-blue-1);
+}
+
+.mantine-Button--outline {
+  background-color: transparent;
+  border-color: var(--mantine-color-border);
+  color: var(--mantine-color-text);
+}
+.mantine-Button--outline:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.mantine-Button--danger {
+  background-color: var(--mantine-color-red-6);
+  color: white;
+}
+.mantine-Button--danger:hover:not(:disabled) {
+  background-color: var(--mantine-color-red-7);
+}
+
+.mantine-Button--teal {
+  background-color: #12b886;
+  color: white;
+}
+.mantine-Button--teal:hover:not(:disabled) {
+  background-color: #0ca678;
+}
+
+.mantine-Button--sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* Mantine Input & Select */
+.mantine-InputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.mantine-InputLabel {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mantine-color-text);
+}
+
+.mantine-InputLabel span.required {
+  color: var(--mantine-color-red-6);
+}
+
+.mantine-InputDescription {
+  font-size: 12px;
+  color: var(--mantine-color-dimmed);
+}
+
+.mantine-TextInput, .mantine-Select, .mantine-Textarea {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--mantine-radius-md);
+  border: 1px solid var(--mantine-color-border);
+  background-color: var(--mantine-color-white);
+  color: var(--mantine-color-text);
+  font-family: var(--mantine-font-family);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mantine-Textarea {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 90px;
+}
+
+.mantine-TextInput:focus, .mantine-Select:focus, .mantine-Textarea:focus {
+  border-color: var(--mantine-color-blue-6);
+  box-shadow: 0 0 0 2px var(--mantine-color-blue-1);
+}
+
+.mantine-TextInput:disabled, .mantine-Select:disabled, .mantine-Textarea:disabled {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: var(--mantine-color-dimmed);
+  cursor: not-allowed;
+}
+
+/* Mantine Badge */
+.mantine-Badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--mantine-radius-xl);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.mantine-Badge--pendiente {
+  background-color: #fff9db;
+  color: #f59f00;
+  border: 1px solid #ffe066;
+}
+.mantine-Badge--en_resolucion {
+  background-color: #e7f5ff;
+  color: #1971c2;
+  border: 1px solid #74c0fc;
+}
+.mantine-Badge--resuelto {
+  background-color: #ebfbee;
+  color: #2b8a3e;
+  border: 1px solid #8ce99a;
+}
+.mantine-Badge--tech {
+  background-color: #f3d9fa;
+  color: #9c36b5;
+  border: 1px solid #eebefa;
+}
+
+/* Mantine Tabs */
+.mantine-Tabs-list {
+  display: flex;
+  border-bottom: 2px solid var(--mantine-color-border);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mantine-Tabs-tab {
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--mantine-color-dimmed);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.15s ease;
+}
+
+.mantine-Tabs-tab:hover {
+  color: var(--mantine-color-text);
+}
+
+.mantine-Tabs-tab.active {
+  color: var(--mantine-color-blue-6);
+}
+
+.mantine-Tabs-tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--mantine-color-blue-6);
+}
+
+/* Mantine Table */
+.mantine-TableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--mantine-color-border);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-white);
+}
+
+.mantine-Table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.mantine-Table th {
+  background-color: rgba(0,0,0,0.02);
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--mantine-color-dimmed);
+  border-bottom: 1px solid var(--mantine-color-border);
+}
+
+.mantine-Table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--mantine-color-border);
+  color: var(--mantine-color-text);
+}
+
+.mantine-Table tbody tr:hover {
+  background-color: rgba(0,0,0,0.015);
+}
+
+/* Mantine Stats Grid */
+.mantine-StatsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mantine-StatCard {
+  background: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-border);
+  border-radius: var(--mantine-radius-md);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--mantine-shadow-xs);
+}
+
+.mantine-StatIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--mantine-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.mantine-StatValue {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mantine-color-text);
+  line-height: 1.1;
+}
+
+.mantine-StatLabel {
+  font-size: 13px;
+  color: var(--mantine-color-dimmed);
+}
+
+/* Mantine Modal */
+.mantine-Modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.mantine-Modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mantine-Modal-content {
+  background-color: var(--mantine-color-white);
+  border-radius: var(--mantine-radius-lg);
+  width: 100%;
+  max-width: 540px;
+  padding: 24px;
+  box-shadow: var(--mantine-shadow-lg);
+  transform: translateY(-10px);
+  transition: transform 0.2s ease;
+}
+
+.mantine-Modal-overlay.open .mantine-Modal-content {
+  transform: translateY(0);
+}
+
+.mantine-Modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mantine-Modal-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  color: var(--mantine-color-dimmed);
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mantine-Modal-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* Mantine Notifications (Toast Container) */
+.mantine-Notification-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+  width: 100%;
+}
+
+.mantine-Notification {
+  background-color: var(--mantine-color-white);
+  border: 1px solid var(--mantine-color-border);
+  border-left: 4px solid var(--mantine-color-blue-6);
+  border-radius: var(--mantine-radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--mantine-shadow-md);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mantine-Notification--success { border-left-color: var(--mantine-color-green-6); }
+.mantine-Notification--warning { border-left-color: var(--mantine-color-amber-6); }
+.mantine-Notification--error { border-left-color: var(--mantine-color-red-6); }
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Grid Layout helpers */
+.mantine-Grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .mantine-Grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .mantine-Header {
+    padding: 0 12px;
+  }
+}
